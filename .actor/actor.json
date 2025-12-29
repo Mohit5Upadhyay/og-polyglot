@@ -1,0 +1,20 @@
+{
+	"actorSpecification": 1,
+	"name": "og-polyglot",
+	"title": "OG Polyglot (Open Graph Polyglot)",
+	"description": "Generate marketing-optimized, localized social media preview metadata using Lingo.dev AI translation with context-aware tones for maximum CTR.",
+	"version": "0.1",
+	"buildTag": "latest",
+	"meta": {
+		"templateId": "js-empty"
+	},
+    "dockerfile": "../Dockerfile",
+    "input": "./INPUT_SCHEMA.json",
+    "output": "./output_schema.json",
+    "readme": "../README.md",
+    "categories": ["TOOLS", "AI", "MARKETING"],
+    "storages": {
+        "dataset": "./dataset_schema.json",
+        "keyValueStore": "./key_value_store_schema.json"
+    }
+}

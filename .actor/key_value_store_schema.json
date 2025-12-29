@@ -1,0 +1,13 @@
+{
+    "actorSpecification": 1,
+    "actorKeyValueStoreSchemaVersion": 1,
+    "title": "Visual Preview Cards",
+    "description": "Interactive HTML preview cards showing how social media posts will appear",
+    "collections": {
+        "previews": {
+            "title": "Visual Preview Collection",
+            "description": "Beautiful HTML previews for each language",
+            "keyPrefix": "PREVIEW_"
+        }
+    }
+}

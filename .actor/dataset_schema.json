@@ -1,0 +1,140 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "language": {
+                "type": "string",
+                "description": "ISO 639-1 language code",
+                "example": "es"
+            },
+            "original_title": {
+                "type": "string",
+                "description": "Original title from the scraped webpage"
+            },
+            "original_description": {
+                "type": "string",
+                "description": "Original description from the scraped webpage"
+            },
+            "localized_title": {
+                "type": "string",
+                "description": "Marketing-optimized translated title"
+            },
+            "localized_description": {
+                "type": "string",
+                "description": "Marketing-optimized translated description"
+            },
+            "html_snippet": {
+                "type": "string",
+                "description": "Ready-to-use HTML meta tags snippet"
+            },
+            "preview_url": {
+                "type": "string",
+                "description": "URL to visual HTML preview card",
+                "format": "uri"
+            },
+            "marketing_tone": {
+                "type": "string",
+                "description": "The marketing tone used for translation",
+                "enum": ["Standard", "Clickbait", "Professional", "Urgent", "Friendly"]
+            }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "description": "Overview of all localized social media previews",
+            "transformation": {
+                "fields": ["language", "marketing_tone", "localized_title", "localized_description", "html_snippet"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "language": {
+                        "label": "🌍 Language",
+                        "format": "text"
+                    },
+                    "marketing_tone": {
+                        "label": "🎨 Tone",
+                        "format": "text"
+                    },
+                    "localized_title": {
+                        "label": "📝 Localized Title",
+                        "format": "text"
+                    },
+                    "localized_description": {
+                        "label": "📄 Localized Description",
+                        "format": "text"
+                    },
+                    "html_snippet": {
+                        "label": "💻 HTML Snippet",
+                        "format": "text"
+                    }
+                }
+            }
+        },
+        "comparison": {
+            "title": "Before & After",
+            "description": "Compare original and localized versions side by side",
+            "transformation": {
+                "fields": [
+                    "language",
+                    "original_title",
+                    "localized_title",
+                    "original_description",
+                    "localized_description",
+                    "marketing_tone"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "language": {
+                        "label": "🌍 Language",
+                        "format": "text"
+                    },
+                    "original_title": {
+                        "label": "Original Title",
+                        "format": "text"
+                    },
+                    "localized_title": {
+                        "label": "✨ Optimized Title",
+                        "format": "text"
+                    },
+                    "original_description": {
+                        "label": "Original Description",
+                        "format": "text"
+                    },
+                    "localized_description": {
+                        "label": "✨ Optimized Description",
+                        "format": "text"
+                    },
+                    "marketing_tone": {
+                        "label": "🎨 Tone",
+                        "format": "text"
+                    }
+                }
+            }
+        },
+        "snippets": {
+            "title": "HTML Snippets",
+            "description": "Ready-to-use HTML meta tags for each language",
+            "transformation": {
+                "fields": ["language", "html_snippet"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "language": {
+                        "label": "🌍 Language",
+                        "format": "text"
+                    },
+                    "html_snippet": {
+                        "label": "💻 Copy & Paste HTML",
+                        "format": "text"
+                    }
+                }
+            }
+        }
+    }
+}

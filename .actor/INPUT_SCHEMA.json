@@ -1,0 +1,55 @@
+{
+    "title": "OG Polyglot - Actor Input Schema",
+    "description": "Generate localized social media preview metadata with marketing-optimized translations using Lingo.dev with og-polyglot.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "url": {
+            "title": "Target URL",
+            "type": "string",
+            "description": "The website URL to scrape Open Graph metadata from",
+            "editor": "textfield",
+            "example": "https://example.com/blog-post",
+            "prefill": "https://blog.apify.com"
+        },
+        "marketingTone": {
+            "title": "Marketing Tone",
+            "type": "string",
+            "description": "The tone to apply when translating for maximum CTR on social media",
+            "editor": "select",
+            "default": "Standard",
+            "enum": ["Standard", "Clickbait", "Professional", "Urgent", "Friendly"],
+            "enumTitles": [
+                "Standard - Neutral translation",
+                "Clickbait - High engagement, curiosity-driven",
+                "Professional - Business and formal tone",
+                "Urgent - Time-sensitive, action-oriented",
+                "Friendly - Casual and approachable"
+            ]
+        },
+        "targetLanguages": {
+            "title": "Target Languages",
+            "type": "array",
+            "description": "ISO 639-1 language codes to translate into",
+            "editor": "stringList",
+            "default": ["ja"],
+            "prefill": ["ja"],
+            "example": ["ja"]
+        },
+        "lingoApiKey": {
+            "title": "Lingo.dev API Key",
+            "type": "string",
+            "description": "Your Lingo.dev API key (get it from https://lingo.dev). Leave empty for test mode (demo translations only).",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "enableTestMode": {
+            "title": "Enable Test Mode",
+            "type": "boolean",
+            "description": "When enabled, uses mock translations instead of real Lingo.dev API (useful for testing without API key)",
+            "default": false,
+            "editor": "checkbox"
+        }
+    },
+    "required": []
+}

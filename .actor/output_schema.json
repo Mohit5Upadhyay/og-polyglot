@@ -1,0 +1,20 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "OG Polyglot - Actor Output Schema",
+    "description": "Marketing-optimized, localized social media preview metadata with beautiful visual previews",
+    "type": "object",
+    "properties": {
+        "visualPreviews": {
+            "type": "string",
+            "title": "🎨 Visual Previews",
+            "description": "Interactive HTML previews showing how your social media cards will look",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys?collection=previews"
+        },
+        "localizedData": {
+            "type": "string",
+            "title": "📊 Localized Data (JSON)",
+            "description": "All translated metadata in JSON format for developers",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
